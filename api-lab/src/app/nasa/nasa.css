@@ -1,0 +1,27 @@
+
+.apod-card {
+  overflow: hidden;
+}
+
+.apod-image {
+  max-height: 620px;
+  object-fit: contain;
+  background: #101820;
+}
+
+.week-card {
+  overflow: hidden;
+}
+
+.week-image {
+  height: 190px;
+  object-fit: cover;
+  background: #e9eef3;
+}
+
+.week-card .card-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}

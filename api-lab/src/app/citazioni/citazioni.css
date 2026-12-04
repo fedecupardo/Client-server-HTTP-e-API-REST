@@ -1,0 +1,9 @@
+
+.quote-card {
+  max-width: 850px;
+  border-top: 4px solid #6c757d;
+}
+
+blockquote p {
+  line-height: 1.65;
+}

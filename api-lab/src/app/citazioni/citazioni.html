@@ -1,0 +1,31 @@
+<section>
+  <h1 class="page-heading">Citazioni</h1>
+  <p class="text-secondary">Una citazione casuale caricata tramite HttpClient.</p>
+
+  @if (loading()) {
+    <div class="loading-area" role="status" aria-live="polite">
+      <div class="spinner-border text-primary" aria-hidden="true"></div>
+      <span>Sto cercando una citazione...</span>
+    </div>
+  }
+
+  @if (errore(); as messaggio) {
+    <div class="alert alert-danger" role="alert">{{ messaggio }}</div>
+  }
+
+  @if (citazione(); as elemento) {
+    <article class="card quote-card">
+      <div class="card-body p-4 p-md-5">
+        <span class="badge text-bg-secondary mb-3">Citazione #{{ elemento.id }}</span>
+        <blockquote class="blockquote mb-3">
+          <p>“{{ elemento.quote }}”</p>
+        </blockquote>
+        <p class="text-end text-secondary fst-italic mb-0">— {{ elemento.author }}</p>
+      </div>
+    </article>
+  }
+
+  <button class="btn btn-primary mt-3" type="button" (click)="nuovaCitazione()" [disabled]="loading()">
+    Nuova citazione
+  </button>
+</section>

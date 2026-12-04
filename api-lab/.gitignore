@@ -1,0 +1,14 @@
+# Dipendenze e build
+/node_modules
+/dist
+/.angular
+
+# File locali con credenziali NASA: non devono essere caricati su GitHub
+/src/environments/environment.ts
+/src/environments/environment.development.ts
+
+# File dell'editor e del sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

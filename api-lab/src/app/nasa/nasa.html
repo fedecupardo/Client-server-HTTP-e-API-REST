@@ -1,0 +1,94 @@
+<section>
+  <h1 class="page-heading">Foto astronomica del giorno</h1>
+  <p class="text-secondary">Immagine e spiegazione del giorno dal progetto NASA APOD.</p>
+
+  <div class="row g-2 align-items-end mb-4">
+    <div class="col-12 col-sm-auto">
+      <label for="data" class="form-label">Scegli una data</label>
+      <input id="data" type="date" class="form-control" #data [value]="oggi" [max]="oggi" min="1995-06-16">
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-primary" type="button" (click)="carica(data.value)" [disabled]="loading()">
+        Mostra
+      </button>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-outline-primary" type="button" (click)="caricaSettimana(data.value)" [disabled]="loadingSettimana()">
+        Mostra settimana
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-area" role="status" aria-live="polite">
+      <div class="spinner-border text-primary" aria-hidden="true"></div>
+      <span>Sto caricando la foto...</span>
+    </div>
+  }
+
+  @if (errore(); as messaggio) {
+    <div class="alert alert-warning" role="alert">{{ messaggio }}</div>
+  }
+
+  @if (apod(); as foto) {
+    <article class="card apod-card mb-5">
+      @if (foto.media_type === 'image') {
+        <img [src]="foto.url" class="card-img-top apod-image" [alt]="foto.title" loading="lazy">
+      } @else {
+        <div class="card-body bg-light">
+          <a [href]="foto.url" target="_blank" rel="noopener noreferrer">
+            Il contenuto di questo giorno non è un'immagine: aprilo in una nuova scheda.
+          </a>
+        </div>
+      }
+      <div class="card-body p-4">
+        <h2 class="card-title h4">
+          {{ foto.title }}
+          <span class="badge text-bg-secondary align-middle">{{ foto.date }}</span>
+        </h2>
+        <p class="card-text mb-0">{{ foto.explanation }}</p>
+      </div>
+    </article>
+  }
+</section>
+
+<section class="mt-5" aria-labelledby="week-title">
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+      <h2 id="week-title" class="h4 mb-1">Una settimana di foto</h2>
+      <p class="text-secondary mb-0">I sette giorni che terminano con la data selezionata.</p>
+    </div>
+    @if (loadingSettimana()) {
+      <span class="small text-primary">Caricamento settimana...</span>
+    }
+  </div>
+
+  @if (erroreSettimana(); as messaggio) {
+    <div class="alert alert-warning" role="alert">{{ messaggio }}</div>
+  }
+
+  @if (giorniSettimana().length > 0) {
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+      @for (giorno of giorniSettimana(); track giorno.date) {
+        <div class="col">
+          <article class="card h-100 week-card">
+            @if (giorno.media_type === 'image') {
+              <img [src]="giorno.url" class="card-img-top week-image" [alt]="giorno.title" loading="lazy">
+            } @else {
+              <div class="card-body bg-light">
+                <a [href]="giorno.url" target="_blank" rel="noopener noreferrer">Apri il contenuto video</a>
+              </div>
+            }
+            <div class="card-body">
+              <p class="small text-secondary mb-1">{{ giorno.date }}</p>
+              <h3 class="h6 card-title">{{ giorno.title }}</h3>
+              <p class="card-text small">{{ giorno.explanation }}</p>
+            </div>
+          </article>
+        </div>
+      }
+    </div>
+  } @else if (!loadingSettimana()) {
+    <p class="text-secondary">Seleziona una data e premi “Mostra settimana” per caricare le sette foto.</p>
+  }
+</section>

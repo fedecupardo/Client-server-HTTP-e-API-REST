@@ -1,0 +1,55 @@
+<section>
+  <h1 class="page-heading">Fatti sui gatti</h1>
+  <p class="text-secondary">Un fatto curioso caricato in tempo reale da un'API pubblica.</p>
+
+  @if (loading()) {
+    <div class="loading-area" role="status" aria-live="polite">
+      <div class="spinner-border text-primary" aria-hidden="true"></div>
+      <span>Sto caricando un fatto...</span>
+    </div>
+  }
+
+  @if (errore(); as messaggio) {
+    <div class="alert alert-danger" role="alert">{{ messaggio }}</div>
+  }
+
+  @if (fatto(); as elemento) {
+    <article class="card fact-card">
+      <div class="card-body p-4">
+        <span class="badge text-bg-info mb-3">Lo sapevi?</span>
+        <p class="card-text fs-5 mb-3">{{ elemento.fact }}</p>
+        <p class="text-body-secondary mb-0">Lunghezza: {{ elemento.length }} caratteri</p>
+      </div>
+    </article>
+  }
+
+  <button class="btn btn-primary mt-3" type="button" (click)="nuovoFatto()" [disabled]="loading()">
+    @if (loading()) { Caricamento... } @else { Nuovo fatto }
+  </button>
+</section>
+
+<section class="mt-5" aria-labelledby="history-title">
+  <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
+    <div>
+      <h2 id="history-title" class="h4 mb-1">Ultimi cinque fatti</h2>
+      <p class="text-secondary mb-0">La cronologia si aggiorna ogni volta che arriva un nuovo risultato.</p>
+    </div>
+    <div class="average-box">
+      <span class="small muted-label d-block">Lunghezza media</span>
+      <strong>{{ mediaLunghezza() }}</strong> caratteri
+    </div>
+  </div>
+
+  @if (cronologia().length === 0) {
+    <p class="text-secondary">La cronologia sarà disponibile dopo il primo caricamento.</p>
+  } @else {
+    <ol class="list-group list-group-numbered">
+      @for (elemento of cronologia(); track $index) {
+        <li class="list-group-item d-flex justify-content-between align-items-start gap-3">
+          <span>{{ elemento.fact }}</span>
+          <span class="badge text-bg-light border text-dark flex-shrink-0">{{ elemento.length }} caratteri</span>
+        </li>
+      }
+    </ol>
+  }
+</section>
