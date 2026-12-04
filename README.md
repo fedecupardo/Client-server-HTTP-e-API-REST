@@ -12,7 +12,7 @@ Repository dell'esercitazione del Modulo 04. Contiene l'applicazione Angular `ap
 
 ## Requisiti
 
-Il laboratorio richiede **Angular 22**. Per questa versione usa una versione compatibile di Node.js (per esempio **Node.js 24.15 o superiore**) e TypeScript 6.0.x. Verifica le versioni con:
+Il laboratorio richiede **Angular CLI 22**. La tabella ufficiale di compatibilità di Angular 22 indica Node.js **22.22.3 o superiore nella serie 22**, **24.15.0 o superiore nella serie 24**, oppure la serie 26 da **26.0.0**; TypeScript deve essere **>=6.0.0 e <6.1.0**. La dispensa richiede Node.js 24, quindi è consigliato usare Node.js 24.15 o superiore nella serie 24. Verifica le versioni con:
 
 ```bash
 node --version
